@@ -1,0 +1,93 @@
+ملف إرشادات تشغيل المشروع وربط الـ API مع الـ Frontend و الـ Flutter
+
+=========================================================================
+خطوات تشغيل المشروع وإنشاء قاعدة البيانات لأول مرة (للمبرمجين الآخرين):
+=========================================================================
+عند حصول فريق العمل على المشروع لأول مرة (Source Code)، يجب عليهم تشغيل هذه الأوامر في الـ Terminal داخل مجلد المشروع لتحميل المكتبات وإنشاء قاعدة البيانات لديهم محلياً:
+
+1. بناء المشروع (Build):
+   dotnet build
+
+2. إنشاء وتحديث الجداول في قاعدة البيانات (Database Update):
+   dotnet ef database update
+
+*(ملاحظة: إذا تطلب الأمر إضافة Migration جديد في المستقبل، يتم كتابة: dotnet ef migrations add MigrationName)*
+
+=========================================================================
+تفاصيل ربط الـ API واستخراج الروابط:
+=========================================================================
+
+لأن المشروع حاليا يعمل من خلال الأمر:
+dotnet bin\Debug\net10.0\G_Project.dll
+فإنه يعمل على البورت الافتراضي 5000: http://localhost:5000
+
+قم بإرسال الرابط المناسب لفريق العمل بناءً على طريقة عملهم:
+
+-------------------------------------------------------------------------
+1. مبرمجو الـ Frontend (Web) أو المبرمجين عن بعد عبر الإنترنت:
+-------------------------------------------------------------------------
+يجب استخدام برنامج ngrok لكشف السيرفر المحلي الخاص بك على الإنترنت:
+- قم بتشغيل الـ API:
+  dotnet bin\Debug\net10.0\G_Project.dll --urls "http://localhost:5000"
+- ثم قم بتشغيل هذا الأمر في نافذة طرفية (Terminal) مختلفة:
+  ngrok http 5000
+- ستحصل على رابط يشبه: https://a1b2c3d4.ngrok-free.app
+- الـ Base URL الذي سترسله للفريق هو: https://a1b2c3d4.ngrok-free.app/api/
+- رابط توثيق (Swagger) الذي سيوضح لهم الـ Endpoints هو: https://a1b2c3d4.ngrok-free.app/swagger
+
+-------------------------------------------------------------------------
+2. مبرمجو تطبيق الموبايل (Flutter) في حالة اختبار التطبيق على "هاتف حقيقي" (متصل بنفس شبكة الـ Wi-Fi):
+-------------------------------------------------------------------------
+- قم بتشغيل الـ API ليستمع للاتصالات الخارجية من الشبكة:
+  dotnet bin\Debug\net10.0\G_Project.dll --urls "http://0.0.0.0:5000"
+- ابحث عن الـ IP الخاص بك (افتح CMD واكتب ipconfig وابحث عن سطر IPv4 Address).
+- الـ Base URL الذي سترسله للفريق هو: http://192.168.1.X:5000/api/ (استبدل X برقم الـ IP الفعلي)
+
+-------------------------------------------------------------------------
+3. مبرمجو تطبيق الموبايل (Flutter) في حالة اختبار التطبيق على "محاكي أندرويد" (Android Emulator) داخل نفس الجهاز الخاص بك:
+-------------------------------------------------------------------------
+بدلا من كتابة localhost يرجى توجيههم لاستخدام الرابط التالي:
+- الـ Base URL المخصص للمحاكي هو: http://10.0.2.2:5000/api/
+
+
+
+
+
+ Username :admin@uni.edu
+
+ pass : Admin@123
+
+
+
+POST   https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/upload-student-transcript/{studentId}
+POST   https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/upload-regulation
+GET    https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/courses
+POST   https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/courses
+PUT    https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/courses/{id}
+DELETE https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/courses/{id}
+POST   https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/courses/{id}/prerequisites
+DELETE https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/courses/{id}/prerequisites/{prereqId}
+POST   https://deepen-pouncing-tightness.ngrok-free.dev/api/admin/student-completed-course
+
+
+----------------------------------------
+
+POST https://deepen-pouncing-tightness.ngrok-free.dev/api/ai/analyze/{studentId}
+GET  https://deepen-pouncing-tightness.ngrok-free.dev/api/ai/result/{studentId}
+
+
+----------------------------------------------
+POST https://deepen-pouncing-tightness.ngrok-free.dev/api/Auth/register
+POST https://deepen-pouncing-tightness.ngrok-free.dev/api/Auth/login
+
+
+-----------------------------------------------
+
+GET  https://deepen-pouncing-tightness.ngrok-free.dev/api/student/my-profile
+GET  https://deepen-pouncing-tightness.ngrok-free.dev/api/student/available-courses
+POST https://deepen-pouncing-tightness.ngrok-free.dev/api/student/select-course/{courseId}
+GET  https://deepen-pouncing-tightness.ngrok-free.dev/api/student/my-selections
+
+
+
+
